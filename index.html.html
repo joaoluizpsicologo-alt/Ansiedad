@@ -1,0 +1,818 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  #jl-root {
+    all: initial !important;
+    display: block !important;
+  }
+
+  #jl-root *,
+  #jl-root *::before,
+  #jl-root *::after {
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #jl-root {
+    --sage: #7a9e8e;
+    --sage-light: #a8c4b8;
+    --sage-pale: #e8f0ed;
+    --ocean: #4a7a8a;
+    --ocean-deep: #2d5a6b;
+    --cream: #faf8f5;
+    --warm-white: #f5f2ee;
+    --text-dark: #1e2d2a;
+    --text-mid: #3d5450;
+    --text-soft: #6b8a84;
+    --accent-light: #e8d5c0;
+    --border: rgba(122, 158, 142, 0.2);
+    font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+    background: var(--cream) !important;
+    color: var(--text-dark) !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    overflow-x: hidden !important;
+    width: 100% !important;
+    -webkit-text-size-adjust: 100% !important;
+  }
+
+  /* ── Hero ── */
+  #jl-root .jl-hero {
+    min-height: 600px !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 6rem 2rem 5rem !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: var(--cream) !important;
+  }
+  #jl-root .jl-hero::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -10% !important; right: -5% !important;
+    width: 500px !important; height: 500px !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle, rgba(168,196,184,0.25) 0%, transparent 70%) !important;
+    pointer-events: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #jl-root .jl-hero-inner {
+    max-width: 680px !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    position: relative !important;
+    z-index: 1 !important;
+    animation: jlFadeUp 0.9s ease both !important;
+  }
+  @keyframes jlFadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  #jl-root .jl-eyebrow {
+    display: inline-block !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: var(--sage) !important;
+    border: 1px solid var(--sage-light) !important;
+    background: var(--sage-pale) !important;
+    padding: 0.35rem 1rem !important;
+    border-radius: 50px !important;
+    margin-bottom: 2rem !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+    line-height: 1.5 !important;
+  }
+  #jl-root .jl-hero h1 {
+    font-family: 'Lora', Georgia, 'Times New Roman', serif !important;
+    font-size: clamp(1.9rem, 5vw, 3rem) !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+    color: var(--text-dark) !important;
+    margin-bottom: 1.5rem !important;
+  }
+  #jl-root .jl-hero h1 em {
+    font-style: italic !important;
+    color: var(--ocean) !important;
+  }
+  #jl-root .jl-hero-sub {
+    font-size: 1.05rem !important;
+    color: var(--text-mid) !important;
+    max-width: 520px !important;
+    margin: 0 auto 2.5rem !important;
+    font-weight: 300 !important;
+    line-height: 1.85 !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+  }
+  #jl-root .jl-hero-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+    justify-content: center !important;
+  }
+
+  /* ── Buttons ── */
+  #jl-root .jl-btn-primary {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    background: var(--sage) !important;
+    color: white !important;
+    text-decoration: none !important;
+    padding: 0.95rem 2rem !important;
+    border-radius: 50px !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s !important;
+    box-shadow: 0 4px 20px rgba(122,158,142,0.35) !important;
+    border: none !important;
+    cursor: pointer !important;
+    line-height: 1.5 !important;
+  }
+  #jl-root .jl-btn-primary:hover { background: var(--ocean) !important; transform: translateY(-2px) !important; }
+  #jl-root .jl-btn-secondary {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    background: transparent !important;
+    color: var(--ocean-deep) !important;
+    text-decoration: none !important;
+    padding: 0.95rem 1.8rem !important;
+    border-radius: 50px !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+    border: 1.5px solid var(--sage-light) !important;
+    transition: border-color 0.25s, background 0.25s !important;
+    cursor: pointer !important;
+    line-height: 1.5 !important;
+  }
+  #jl-root .jl-btn-secondary:hover { border-color: var(--sage) !important; background: var(--sage-pale) !important; }
+
+  /* ── Trust bar ── */
+  #jl-root .jl-trust {
+    background: var(--warm-white) !important;
+    border-top: 1px solid var(--border) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 1.8rem 2rem !important;
+  }
+  #jl-root .jl-trust-inner {
+    max-width: 900px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 2rem !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  #jl-root .jl-trust-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.7rem !important;
+    font-size: 0.88rem !important;
+    color: var(--text-mid) !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+  }
+  #jl-root .jl-trust-item strong {
+    font-weight: 600 !important;
+    color: var(--text-dark) !important;
+  }
+  #jl-root .jl-trust-icon {
+    width: 36px !important; height: 36px !important;
+    background: var(--sage-pale) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* ── Sections ── */
+  #jl-root .jl-section {
+    padding: 6rem 2rem !important;
+  }
+  #jl-root .jl-section-inner {
+    max-width: 860px !important;
+    margin: 0 auto !important;
+  }
+  #jl-root .jl-label {
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: var(--sage) !important;
+    margin-bottom: 0.8rem !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+    line-height: 1.5 !important;
+  }
+  #jl-root .jl-title {
+    font-family: 'Lora', Georgia, 'Times New Roman', serif !important;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem) !important;
+    font-weight: 500 !important;
+    color: var(--text-dark) !important;
+    line-height: 1.3 !important;
+    margin-bottom: 1.5rem !important;
+  }
+  #jl-root .jl-body {
+    font-size: 1rem !important;
+    color: var(--text-mid) !important;
+    font-weight: 300 !important;
+    line-height: 1.85 !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+  }
+
+  /* ── Ansiedade cards ── */
+  #jl-root .jl-ansiedade { background: var(--cream) !important; }
+  #jl-root .jl-cards {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1.5rem !important;
+    margin-top: 3rem !important;
+  }
+  #jl-root .jl-card {
+    background: white !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    padding: 1.8rem !important;
+    transition: box-shadow 0.25s, transform 0.2s !important;
+  }
+  #jl-root .jl-card:hover { box-shadow: 0 8px 32px rgba(122,158,142,0.15) !important; transform: translateY(-3px) !important; }
+  #jl-root .jl-card .jl-icon {
+    font-size: 1.6rem !important;
+    margin-bottom: 0.8rem !important;
+    line-height: 1.2 !important;
+  }
+  #jl-root .jl-card h3 {
+    font-family: 'Lora', Georgia, 'Times New Roman', serif !important;
+    font-size: 1.05rem !important;
+    font-weight: 500 !important;
+    color: var(--text-dark) !important;
+    margin-bottom: 0.6rem !important;
+    line-height: 1.3 !important;
+  }
+  #jl-root .jl-card p {
+    font-size: 0.9rem !important;
+    color: var(--text-soft) !important;
+    line-height: 1.75 !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+  }
+
+  /* ── TCC section ── */
+  #jl-root .jl-tcc { background: var(--ocean-deep) !important; color: white !important; }
+  #jl-root .jl-tcc .jl-label { color: var(--sage-light) !important; }
+  #jl-root .jl-tcc .jl-title { color: white !important; }
+  #jl-root .jl-tcc .jl-body { color: rgba(255,255,255,0.75) !important; }
+  #jl-root .jl-steps { margin-top: 3rem !important; }
+  #jl-root .jl-step {
+    display: grid !important;
+    grid-template-columns: 56px 1fr !important;
+    gap: 1.5rem !important;
+    align-items: start !important;
+    padding: 1.8rem 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+  }
+  #jl-root .jl-step:last-child { border-bottom: none !important; }
+  #jl-root .jl-step-num {
+    width: 48px !important; height: 48px !important;
+    border: 1.5px solid var(--sage-light) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: 'Lora', Georgia, 'Times New Roman', serif !important;
+    font-size: 1rem !important;
+    color: var(--sage-light) !important;
+    flex-shrink: 0 !important;
+    background: transparent !important;
+    line-height: 1 !important;
+  }
+  #jl-root .jl-step h3 {
+    font-family: 'Lora', Georgia, 'Times New Roman', serif !important;
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+    color: white !important;
+    margin-bottom: 0.4rem !important;
+    line-height: 1.3 !important;
+  }
+  #jl-root .jl-step p {
+    font-size: 0.92rem !important;
+    color: rgba(255,255,255,0.65) !important;
+    line-height: 1.75 !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+  }
+
+  /* ── Sobre ── */
+  #jl-root .jl-sobre { background: var(--warm-white) !important; }
+  #jl-root .jl-sobre-inner {
+    max-width: 860px !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1.6fr !important;
+    gap: 4rem !important;
+    align-items: center !important;
+  }
+  #jl-root .jl-sobre-visual { display: flex !important; flex-direction: column !important; gap: 1rem !important; }
+  #jl-root .jl-avatar {
+    width: 100% !important;
+    aspect-ratio: 1 !important;
+    background: linear-gradient(135deg, var(--sage-pale) 0%, var(--accent-light) 100%) !important;
+    border-radius: 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 5rem !important;
+    border: 1px solid var(--border) !important;
+    line-height: 1 !important;
+  }
+  #jl-root .jl-badges { display: flex !important; flex-direction: column !important; gap: 0.6rem !important; }
+  #jl-root .jl-badge {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    background: white !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    padding: 0.7rem 1rem !important;
+    font-size: 0.83rem !important;
+    color: var(--text-mid) !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+    line-height: 1.5 !important;
+  }
+  #jl-root .jl-dot {
+    width: 8px !important; height: 8px !important;
+    border-radius: 50% !important;
+    background: var(--sage) !important;
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+  }
+  #jl-root .jl-sobre-text .jl-body { margin-bottom: 1.5rem !important; }
+  #jl-root .jl-note {
+    background: var(--sage-pale) !important;
+    border-left: 3px solid var(--sage) !important;
+    padding: 1rem 1.2rem !important;
+    border-radius: 0 12px 12px 0 !important;
+    font-size: 0.88rem !important;
+    color: var(--text-mid) !important;
+    font-style: italic !important;
+    line-height: 1.7 !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    border-right: none !important;
+  }
+
+  /* ── Como funciona ── */
+  #jl-root .jl-como { background: var(--cream) !important; }
+  #jl-root .jl-como-grid {
+    margin-top: 3.5rem !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 2rem !important;
+    position: relative !important;
+  }
+  #jl-root .jl-como-grid::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 32px !important;
+    left: calc(16.67% + 1rem) !important;
+    right: calc(16.67% + 1rem) !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, var(--sage-light), var(--ocean)) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #jl-root .jl-como-step { text-align: center !important; padding: 0 1rem !important; }
+  #jl-root .jl-como-num {
+    width: 64px !important; height: 64px !important;
+    background: white !important;
+    border: 2px solid var(--sage-light) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: 'Lora', Georgia, 'Times New Roman', serif !important;
+    font-size: 1.3rem !important;
+    color: var(--ocean) !important;
+    margin: 0 auto 1.2rem !important;
+    position: relative !important;
+    z-index: 1 !important;
+    line-height: 1 !important;
+  }
+  #jl-root .jl-como-step h3 {
+    font-family: 'Lora', Georgia, 'Times New Roman', serif !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    color: var(--text-dark) !important;
+    margin-bottom: 0.5rem !important;
+    line-height: 1.3 !important;
+  }
+  #jl-root .jl-como-step p {
+    font-size: 0.88rem !important;
+    color: var(--text-soft) !important;
+    line-height: 1.7 !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+    text-align: center !important;
+  }
+
+  /* ── FAQ ── */
+  #jl-root .jl-faq { background: var(--warm-white) !important; }
+  #jl-root .jl-faq-list { margin-top: 3rem !important; }
+  #jl-root .jl-faq-item {
+    border-bottom: 1px solid var(--border) !important;
+    overflow: hidden !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+  #jl-root .jl-faq-item:first-child { border-top: 1px solid var(--border) !important; }
+  #jl-root .jl-faq-q {
+    width: 100% !important;
+    background: none !important;
+    border: none !important;
+    padding: 1.5rem 0 !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    font-family: 'Lora', Georgia, 'Times New Roman', serif !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    color: var(--text-dark) !important;
+    line-height: 1.4 !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+  }
+  #jl-root .jl-arrow {
+    flex-shrink: 0 !important;
+    width: 24px !important; height: 24px !important;
+    border-radius: 50% !important;
+    background: var(--sage-pale) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0.9rem !important;
+    color: var(--sage) !important;
+    transition: transform 0.3s, background 0.25s !important;
+    line-height: 1 !important;
+  }
+  #jl-root .jl-faq-item.open .jl-arrow {
+    transform: rotate(45deg) !important;
+    background: var(--sage) !important;
+    color: white !important;
+  }
+  #jl-root .jl-faq-a {
+    max-height: 0 !important;
+    overflow: hidden !important;
+    transition: max-height 0.4s ease, padding 0.3s ease !important;
+    font-size: 0.95rem !important;
+    color: var(--text-mid) !important;
+    line-height: 1.8 !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+    padding-bottom: 0 !important;
+  }
+  #jl-root .jl-faq-item.open .jl-faq-a {
+    max-height: 300px !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  /* ── CTA final ── */
+  #jl-root .jl-cta {
+    background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean) 60%, var(--sage) 100%) !important;
+    text-align: center !important;
+    color: white !important;
+    padding: 6rem 2rem !important;
+  }
+  #jl-root .jl-cta .jl-label { color: var(--sage-light) !important; }
+  #jl-root .jl-cta .jl-title { color: white !important; }
+  #jl-root .jl-cta .jl-body {
+    color: rgba(255,255,255,0.75) !important;
+    max-width: 520px !important;
+    margin: 0 auto 2.5rem !important;
+  }
+  #jl-root .jl-btn-white {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    background: white !important;
+    color: var(--ocean-deep) !important;
+    text-decoration: none !important;
+    padding: 1rem 2.2rem !important;
+    border-radius: 50px !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+    transition: transform 0.2s, box-shadow 0.25s !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2) !important;
+    border: none !important;
+    cursor: pointer !important;
+    line-height: 1.5 !important;
+  }
+  #jl-root .jl-btn-white:hover { transform: translateY(-3px) !important; box-shadow: 0 10px 32px rgba(0,0,0,0.3) !important; }
+  #jl-root .jl-cta-note {
+    margin-top: 1.2rem !important;
+    font-size: 0.82rem !important;
+    color: rgba(255,255,255,0.5) !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+    line-height: 1.5 !important;
+  }
+
+  /* ── Footer ── */
+  #jl-root .jl-footer {
+    background: var(--text-dark) !important;
+    color: rgba(255,255,255,0.5) !important;
+    padding: 2.5rem 2rem !important;
+    text-align: center !important;
+    font-size: 0.8rem !important;
+    line-height: 1.8 !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+  }
+  #jl-root .jl-footer a {
+    color: rgba(255,255,255,0.5) !important;
+    text-decoration: none !important;
+  }
+  #jl-root .jl-footer strong {
+    color: rgba(255,255,255,0.75) !important;
+    font-weight: 500 !important;
+  }
+  #jl-root .jl-footer p {
+    margin-bottom: 0 !important;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 700px) {
+    #jl-root .jl-cards { grid-template-columns: 1fr !important; }
+    #jl-root .jl-sobre-inner { grid-template-columns: 1fr !important; gap: 2rem !important; }
+    #jl-root .jl-avatar { width: 120px !important; height: 120px !important; font-size: 3rem !important; }
+    #jl-root .jl-como-grid { grid-template-columns: 1fr !important; }
+    #jl-root .jl-como-grid::before { display: none !important; }
+    #jl-root .jl-section { padding: 4rem 1.5rem !important; }
+    #jl-root .jl-hero { padding: 4rem 1.5rem !important; min-height: auto !important; }
+  }
+</style>
+
+<div id="jl-root">
+  <!-- Hero -->
+  <div class="jl-hero">
+    <div class="jl-hero-inner">
+      <span class="jl-eyebrow">Psicólogo Online · TCC · Ansiedade</span>
+      <h1>
+        Quando a cabeça<br>
+        <em>não deixa você descansar</em>
+      </h1>
+      <p class="jl-hero-sub">
+        Às vezes a ansiedade aparece como preocupação que não sai da cabeça. Às vezes como um cansaço que o sono não resolve. A terapia pode ajudar a entender o que está acontecendo e a encontrar formas de lidar com isso que façam sentido para a sua vida.
+      </p>
+      <div class="jl-hero-actions">
+        <a href="https://wa.me/5519981564178?text=Olá%2C%20João%20Luiz!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20atendimento." class="jl-btn-primary" target="_blank" rel="noopener">
+          💬 Agendar conversa inicial
+        </a>
+        <a href="#jl-como" class="jl-btn-secondary">Como funciona →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust bar -->
+  <div class="jl-trust">
+    <div class="jl-trust-inner">
+      <div class="jl-trust-item">
+        <div class="jl-trust-icon">🎓</div>
+        <span>Formado pela <strong>USP</strong></span>
+      </div>
+      <div class="jl-trust-item">
+        <div class="jl-trust-icon">🧠</div>
+        <span>Especialização em <strong>TCC</strong></span>
+      </div>
+      <div class="jl-trust-item">
+        <div class="jl-trust-icon">💻</div>
+        <span>Atendimento <strong>100% online</strong></span>
+      </div>
+      <div class="jl-trust-item">
+        <div class="jl-trust-icon">📋</div>
+        <span>CRP <strong>06/217558</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ansiedade -->
+  <div class="jl-section jl-ansiedade">
+    <div class="jl-section-inner">
+      <p class="jl-label">Você se reconhece nisso?</p>
+      <h2 class="jl-title">A ansiedade tem muitas formas</h2>
+      <p class="jl-body">
+        Muita gente só percebe que estava muito ansioso olhando para trás. No dia a dia, parece que é assim mesmo, que é do jeito que você é. Mas alguns padrões aparecem com frequência:
+      </p>
+      <div class="jl-cards">
+        <div class="jl-card">
+          <div class="jl-icon">🌀</div>
+          <h3>Pensamentos que não param</h3>
+          <p>A cabeça vai de um problema para outro, antecipa situações, cria cenários. Difícil desligar, difícil descansar.</p>
+        </div>
+        <div class="jl-card">
+          <div class="jl-icon">😴</div>
+          <h3>Sono que não descansa</h3>
+          <p>Deitar cansado e não conseguir dormir. Ou acordar no meio da noite com a cabeça acelerada sem motivo claro.</p>
+        </div>
+        <div class="jl-card">
+          <div class="jl-icon">⚡</div>
+          <h3>Corpo sempre tenso</h3>
+          <p>Mandíbula travada, ombros encolhidos, coração acelerado. Uma sensação constante de que algo está prestes a dar errado.</p>
+        </div>
+        <div class="jl-card">
+          <div class="jl-icon">🚫</div>
+          <h3>Evitar por precaução</h3>
+          <p>Deixar de ir a lugares, de se expor, de tomar decisões. A antecipação do desconforto acaba sendo grande demais.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TCC -->
+  <div class="jl-section jl-tcc">
+    <div class="jl-section-inner">
+      <p class="jl-label">A abordagem</p>
+      <h2 class="jl-title">O que é a TCC e como ela funciona na prática</h2>
+      <p class="jl-body">
+        A Terapia Cognitivo-Comportamental parte de uma ideia bastante concreta: a forma como a gente interpreta as situações influencia o que sente e como age. A partir disso, o trabalho segue uma lógica estruturada, mas personalizada para o que você está vivendo.
+      </p>
+      <div class="jl-steps">
+        <div class="jl-step">
+          <div class="jl-step-num">1</div>
+          <div>
+            <h3>Entender o que está acontecendo</h3>
+            <p>Mapear os pensamentos, as situações e os padrões que alimentam a ansiedade. Antes de mudar qualquer coisa, é preciso entender o que está em jogo.</p>
+          </div>
+        </div>
+        <div class="jl-step">
+          <div class="jl-step-num">2</div>
+          <div>
+            <h3>Questionar o que não ajuda</h3>
+            <p>Identificar pensamentos automáticos que distorcem a leitura da realidade e aprender a avaliá-los com mais equilíbrio. Sem forçar positividade, sem ignorar o que é real.</p>
+          </div>
+        </div>
+        <div class="jl-step">
+          <div class="jl-step-num">3</div>
+          <div>
+            <h3>Construir respostas diferentes</h3>
+            <p>Desenvolver estratégias práticas para lidar com situações difíceis. Coisas que fazem sentido para a sua rotina e que você consiga usar fora do consultório.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sobre -->
+  <div class="jl-section jl-sobre">
+    <div class="jl-sobre-inner">
+      <div class="jl-sobre-visual">
+        <div class="jl-avatar">🧑‍💼</div>
+        <div class="jl-badges">
+          <div class="jl-badge"><span class="jl-dot"></span> Graduação — USP</div>
+          <div class="jl-badge"><span class="jl-dot"></span> Especialização em TCC</div>
+          <div class="jl-badge"><span class="jl-dot"></span> Atendimento online</div>
+          <div class="jl-badge"><span class="jl-dot"></span> CRP 06/217558</div>
+        </div>
+      </div>
+      <div class="jl-sobre-text">
+        <p class="jl-label">Sobre mim</p>
+        <h2 class="jl-title">João Luiz</h2>
+        <p class="jl-body">
+          Sou psicólogo graduado pela USP e especializado em Terapia Cognitivo-Comportamental. Atendo de forma online, o que permite que o processo aconteça de onde você estiver, sem precisar encaixar um deslocamento na semana.
+        </p>
+        <p class="jl-body">
+          Gosto de um trabalho colaborativo. A terapia funciona melhor quando as duas pessoas estão envolvidas: eu trago estrutura, conhecimento clínico e presença. Você traz sua história, seu ritmo e o que faz sentido para você.
+        </p>
+        <div class="jl-note">
+          O objetivo da terapia para ansiedade não é fazer a ansiedade desaparecer completamente. É que ela deixe de mandar na sua vida.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Como funciona -->
+  <div class="jl-section jl-como" id="jl-como">
+    <div class="jl-section-inner">
+      <p class="jl-label">O processo</p>
+      <h2 class="jl-title">Como funciona o atendimento</h2>
+      <p class="jl-body">Do primeiro contato às sessões, tudo acontece de forma clara e sem pressa.</p>
+      <div class="jl-como-grid">
+        <div class="jl-como-step">
+          <div class="jl-como-num">1</div>
+          <h3>Conversa inicial</h3>
+          <p>Um bate-papo sem compromisso para você contar o que está vivendo e entender como o processo funciona. Sem custo.</p>
+        </div>
+        <div class="jl-como-step">
+          <div class="jl-como-num">2</div>
+          <h3>Sessões semanais</h3>
+          <p>50 minutos por semana, por videochamada. Cada sessão tem um fio condutor, mas há espaço para o que surgir.</p>
+        </div>
+        <div class="jl-como-step">
+          <div class="jl-como-num">3</div>
+          <h3>No seu ritmo</h3>
+          <p>Sem prazo fixo. A duração do processo depende dos seus objetivos e é avaliada juntos ao longo do caminho.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="jl-section jl-faq">
+    <div class="jl-section-inner">
+      <p class="jl-label">Dúvidas frequentes</p>
+      <h2 class="jl-title">Perguntas comuns</h2>
+      <div class="jl-faq-list">
+        <div class="jl-faq-item">
+          <button class="jl-faq-q">Qual é o valor da sessão?<span class="jl-arrow">+</span></button>
+          <div class="jl-faq-a">O valor é de R$170 por sessão de 50 minutos. Caso haja necessidade, é possível conversar sobre condições de pagamento na consulta inicial.</div>
+        </div>
+        <div class="jl-faq-item">
+          <button class="jl-faq-q">Com que frequência são as sessões?<span class="jl-arrow">+</span></button>
+          <div class="jl-faq-a">As sessões são semanais. Essa frequência ajuda o processo a ter continuidade e permite que o trabalho avance de forma consistente entre os encontros.</div>
+        </div>
+        <div class="jl-faq-item">
+          <button class="jl-faq-q">Como funciona a terapia online?<span class="jl-arrow">+</span></button>
+          <div class="jl-faq-a">As sessões acontecem por videochamada, em plataforma segura. Você precisa de um lugar tranquilo e conexão estável. A dinâmica é a mesma do atendimento presencial, sem precisar se deslocar.</div>
+        </div>
+        <div class="jl-faq-item">
+          <button class="jl-faq-q">Quanto tempo dura o processo?<span class="jl-arrow">+</span></button>
+          <div class="jl-faq-a">Não há uma duração padrão. A TCC costuma ser mais estruturada do que outras abordagens, mas o tempo depende do que você está buscando. Isso é conversado abertamente durante o acompanhamento.</div>
+        </div>
+        <div class="jl-faq-item">
+          <button class="jl-faq-q">Preciso ter diagnóstico para começar?<span class="jl-arrow">+</span></button>
+          <div class="jl-faq-a">Não. Diagnóstico não é pré-requisito para buscar terapia. Se a ansiedade está afetando sua vida de alguma forma, isso já é razão suficiente para uma conversa.</div>
+        </div>
+        <div class="jl-faq-item">
+          <button class="jl-faq-q">A terapia substitui medicação?<span class="jl-arrow">+</span></button>
+          <div class="jl-faq-a">Psicólogos não prescrevem medicação. Essa é responsabilidade do psiquiatra. Terapia e medicação podem funcionar juntas e, em muitos casos, se complementam bem. Se você já tem acompanhamento psiquiátrico, o processo pode ocorrer em paralelo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA final -->
+  <div class="jl-cta">
+    <div class="jl-section-inner">
+      <p class="jl-label">Próximo passo</p>
+      <h2 class="jl-title">Se chegou até aqui, talvez valha uma conversa</h2>
+      <p class="jl-body">
+        O primeiro contato é simples: você me conta um pouco do que está vivendo, eu explico como trabalho, e a gente vê se faz sentido seguir juntos. Sem compromisso.
+      </p>
+      <a href="https://wa.me/5519981564178?text=Olá%2C%20João%20Luiz!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20conversa%20inicial." class="jl-btn-white" target="_blank" rel="noopener">
+        💬 Falar pelo WhatsApp
+      </a>
+      <p class="jl-cta-note">Conversa inicial gratuita · Sem compromisso</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="jl-footer">
+    <p><strong>João Luiz de Carvalho Schilling</strong></p>
+    <p>Psicólogo · CRP 06/217558</p>
+    <p style="margin-top:0.5rem !important;"><a href="https://wa.me/5519981564178">+55 19 98156-4178</a></p>
+    <p style="margin-top:1rem !important; font-size:0.75rem !important; max-width:560px !important; margin-left:auto !important; margin-right:auto !important;">
+      Este site tem caráter informativo. O conteúdo aqui apresentado não substitui avaliação, diagnóstico ou tratamento profissional. O sigilo das informações é garantido pelo Código de Ética do CFP. Atendimento realizado em conformidade com a Resolução CFP nº 11/2018.
+    </p>
+  </div>
+</div>
+
+<script>
+(function() {
+  /* Fallback: inject Google Fonts <link> if @import was blocked */
+  if (!document.querySelector('link[href*="fonts.googleapis.com/css2"][href*="Lora"]')) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap';
+    (document.head || document.documentElement).appendChild(link);
+  }
+
+  /* FAQ accordion with retry for embed contexts */
+  function initFAQ() {
+    var buttons = document.querySelectorAll('#jl-root .jl-faq-q');
+    if (!buttons.length) {
+      setTimeout(initFAQ, 200);
+      return;
+    }
+    buttons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var item = btn.closest('.jl-faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('#jl-root .jl-faq-item').forEach(function(i) {
+          i.classList.remove('open');
+        });
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFAQ);
+  } else {
+    initFAQ();
+  }
+})();
+</script>
